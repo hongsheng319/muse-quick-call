@@ -1,0 +1,83 @@
+{
+  "manifest_version": 3,
+  "name": "Muse.ai 快捷通话悬浮助手 (Muse Quick Call)",
+  "version": "2.2.0",
+  "description": "Muse.ai 极简通话控制：全局快捷键开启通话、挂断通话、静音通话，搭配桌面置顶悬浮小窗。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://muse.ai/*",
+    "https://*.muse.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Muse 快捷通话助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://muse.ai/*",
+        "https://*.muse.ai/*"
+      ],
+      "css": [
+        "mini.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon128.png"
+      ],
+      "matches": [
+        "https://muse.ai/*",
+        "https://*.muse.ai/*"
+      ]
+    }
+  ],
+  "commands": {
+    "start_call": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+1"
+      },
+      "description": "开启通话",
+      "global": true
+    },
+    "end_call": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+2"
+      },
+      "description": "挂断通话",
+      "global": true
+    },
+    "toggle_mute": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+3"
+      },
+      "description": "静音 / 取消静音",
+      "global": true
+    }
+  }
+}

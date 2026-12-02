@@ -1,0 +1,246 @@
+/* ========== 小窗精简模式样式（仅在激活 peppa-mini-active 时生效，绝不影响正常网页浏览） ========== */
+
+html.peppa-mini-active,
+html.peppa-mini-active body {
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #fafafa !important;
+}
+
+/* 通话中：只显示被标记的悬浮红框卡片，隐藏页面其余元素（使用 visibility 防止中断音频/React 渲染） */
+html.peppa-mini-active.peppa-in-call body * {
+  visibility: hidden !important;
+}
+
+html.peppa-mini-active.peppa-in-call .peppa-mini-card,
+html.peppa-mini-active.peppa-in-call .peppa-mini-card *,
+html.peppa-mini-active.peppa-in-call #peppa-mini-toolbar,
+html.peppa-mini-active.peppa-in-call #peppa-mini-toolbar *,
+html.peppa-mini-active.peppa-in-call #peppa-toast,
+html.peppa-mini-active.peppa-in-call #peppa-toast *,
+html.peppa-mini-active.peppa-in-call #peppa-calibrate-banner,
+html.peppa-mini-active.peppa-in-call #peppa-calibrate-banner * {
+  visibility: visible !important;
+}
+
+html.peppa-mini-active.peppa-in-call .peppa-mini-card {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  z-index: 2147483600 !important;
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* ========== 未通话时的待机浮层（仅在小窗精简模式生效） ========== */
+#peppa-standby-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483610;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+  font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  user-select: none;
+}
+
+html.peppa-mini-active:not(.peppa-in-call) #peppa-standby-overlay {
+  display: flex;
+}
+
+/* 如果正在校准模式，隐藏待机遮罩以便点击原网页按钮 */
+html.peppa-calibrating #peppa-standby-overlay {
+  display: none !important;
+}
+
+#peppa-standby-overlay .peppa-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #f2ece6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+#peppa-standby-overlay .peppa-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#peppa-standby-overlay .peppa-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2328;
+  margin-bottom: 6px;
+}
+
+#peppa-standby-overlay .peppa-subtitle {
+  font-size: 12px;
+  color: #656d76;
+  margin-bottom: 24px;
+}
+
+#peppa-standby-call-btn {
+  width: 170px;
+  height: 48px;
+  border: none;
+  border-radius: 24px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.32);
+  transition: transform 0.12s ease, background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#peppa-standby-call-btn:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
+#peppa-standby-call-btn:active {
+  transform: scale(0.97);
+}
+
+#peppa-standby-overlay .peppa-hints {
+  margin-top: 26px;
+  font-size: 11px;
+  color: #8c959f;
+  line-height: 1.8;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+#peppa-standby-overlay .peppa-hints kbd {
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  color: #24292f;
+}
+
+/* ========== 小窗右上角极简隐形工具条（鼠标移上去才明显） ========== */
+#peppa-mini-toolbar {
+  position: fixed;
+  top: 6px;
+  right: 6px;
+  z-index: 2147483640;
+  display: flex;
+  gap: 4px;
+  opacity: 0.25;
+  transition: opacity 0.2s ease;
+}
+
+#peppa-mini-toolbar:hover {
+  opacity: 1;
+}
+
+#peppa-mini-toolbar button {
+  background: rgba(30, 30, 30, 0.72);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+#peppa-mini-toolbar button:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+/* ========== 全局快捷键反馈 Toast ========== */
+#peppa-toast {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 2147483647;
+  background: rgba(20, 20, 20, 0.88);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+#peppa-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========== 一键点选校准高亮样式 ========== */
+#peppa-calibrate-banner {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: "Microsoft YaHei", sans-serif;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#peppa-calibrate-banner button {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.peppa-calibrate-hover {
+  outline: 3px solid #2563eb !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25) !important;
+  cursor: crosshair !important;
+}

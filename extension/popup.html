@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Muse 快捷通话助手</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 290px;
+      padding: 14px;
+      font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .act-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .act-btn:hover { background: #f1f5f9; }
+    .act-btn:active { transform: scale(0.98); }
+
+    .act-btn.start { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .act-btn.start:hover { background: #15803d; }
+
+    .act-btn.end { background: #ef4444; border-color: #ef4444; color: #fff; }
+    .act-btn.end:hover { background: #dc2626; }
+
+    .key-tag {
+      font-size: 11px;
+      font-weight: 500;
+      font-family: Consolas, monospace;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.12);
+    }
+    .act-btn.mute .key-tag {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .bind-btn {
+      padding: 10px 9px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bind-btn:hover { background: #e2e8f0; color: #0f172a; }
+    .bind-btn.bound {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .shortcut-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .shortcut-btn:hover { background: #dbeafe; }
+
+    .footer {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+      min-height: 16px;
+    }
+    .reset-link {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+    .reset-link:hover { color: #475569; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 style="display:flex;align-items:center;gap:6px;">
+      <img src="icons/icon32.png" alt="logo" style="width:20px;height:20px;border-radius:50%;" />
+      <span>Muse 快捷通话助手</span>
+      <small style="font-size:11px;color:#94a3b8;font-weight:400;">v2.2</small>
+    </h1>
+    <span id="status-badge" class="badge">检测中...</span>
+  </div>
+
+  <div class="item">
+    <button class="act-btn start" data-action="start_call">
+      <span>📞 开启通话</span>
+      <span class="key-tag" id="key-start_call">...</span>
+    </button>
+    <button class="bind-btn" id="bind-start_call" data-bind="start_call" title="若自动识别不准，点一下手动指定按钮">绑定</button>
+  </div>
+
+  <div class="item">
+    <button class="act-btn end" data-action="end_call">
+      <span>📴 挂断通话</span>
+      <span class="key-tag" id="key-end_call">...</span>
+    </button>
+    <button class="bind-btn" id="bind-end_call" data-bind="end_call" title="通话时点一下手动指定红色挂断按钮">绑定</button>
+  </div>
+
+  <div class="item">
+    <button class="act-btn mute" data-action="toggle_mute">
+      <span>🎙️ 静音通话</span>
+      <span class="key-tag" id="key-toggle_mute">...</span>
+    </button>
+    <button class="bind-btn" id="bind-toggle_mute" data-bind="toggle_mute" title="通话时点一下手动指定麦克风静音按钮">绑定</button>
+  </div>
+
+  <button id="btn-shortcuts" class="shortcut-btn">⌨️ 修改全局快捷键（全部支持全局生效）</button>
+
+  <div class="footer">
+    <span id="msg-box"></span>
+    <button id="btn-reset" class="reset-link" title="清除手动绑定">重置绑定</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
